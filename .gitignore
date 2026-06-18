@@ -1,0 +1,23 @@
+# Virtual env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Milvus Docker data
+app/milvus/volumes/
+app/milvus/volumes/**
+app/milvus/data/
+
+# Attu / Docker
+app/milvus/attu/
+
+# Generated data
+app/data/chunks.json
+
+# Environment
+.env
+
+# VS Code
+.vscode/

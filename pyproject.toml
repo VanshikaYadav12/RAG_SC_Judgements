@@ -1,0 +1,19 @@
+[project]
+name = "legal-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.137.2",
+    "groq>=1.4.0",
+    "langchain-milvus>=0.3.3",
+    "langchain-text-splitters>=1.1.2",
+    "milvus-lite>=3.0",
+    "pandas>=3.0.3",
+    "pymilvus>=2.6.0,<3.0.0",
+    "requests>=2.34.2",
+    "sentence-transformers>=5.5.1",
+    "torch>=2.12.0",
+]
