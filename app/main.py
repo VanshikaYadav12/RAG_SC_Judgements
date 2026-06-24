@@ -1,23 +1,18 @@
 from fastapi import FastAPI
 
-from app.api.routes import (
-    router
-)
+from app.api.routes import router as ask_router
 
 app = FastAPI(
     title="Legal RAG API"
 )
 
 app.include_router(
-    router,
-    prefix="/api",
-    tags=["Legal RAG"]
+    ask_router
 )
 
 
 @app.get("/")
 def root():
-
     return {
         "message": "Legal RAG Running"
     }

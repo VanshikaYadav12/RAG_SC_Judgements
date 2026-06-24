@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.rag_pipeline import (
-    ask_legal_rag
+from app.retrieval.unified_retriever import (
+    unified_retrieve
 )
 
 router = APIRouter()
@@ -10,19 +10,21 @@ router = APIRouter()
 
 class QueryRequest(BaseModel):
     query: str
+    top_k: int = 5
 
 
-@router.post("/ask")
+@router.post("/api/ask")
 def ask_question(
     request: QueryRequest
 ):
 
-    result = ask_legal_rag(
-        request.query
+    results = unified_retrieve(
+        query=request.query,
+        top_k=request.top_k
     )
 
     return {
         "query": request.query,
-        "answer": result["answer"],
-        "sources": result["sources"]
+        "acts": results["acts"],
+        "judgments": results["judgments"]
     }
